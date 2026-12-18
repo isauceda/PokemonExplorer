@@ -1,0 +1,49 @@
+
+<div class="contenedor">
+
+  <header>
+    <h1>Pokémon Explorer</h1>
+    <p>¡Descubre y conoce tus Pokémon favoritos!</p>
+  </header>
+
+  <div class="buscador">
+    <input
+      type="text"
+      [(ngModel)]="busqueda"
+      placeholder="Buscar Pokémon por nombre..."
+    />
+  </div>
+
+  <p *ngIf="cargando" class="mensaje">
+    Cargando Pokémon...
+  </p>
+
+  <div class="catalogo" *ngIf="!cargando">
+
+    <div
+      class="tarjeta"
+      *ngFor="let pokemon of pokemonesFiltrados"
+    >
+
+      <img
+        [src]="pokemon.image"
+        [alt]="pokemon.name"
+      >
+
+      <h3>{{ pokemon.name | titlecase }}</h3>
+
+      <span>#{{ pokemon.id }}</span>
+
+    </div>
+
+  </div>
+
+  <p
+    class="mensaje"
+    *ngIf="!cargando && pokemonesFiltrados.length === 0"
+  >
+    No se encontraron Pokémon.
+  </p>
+
+</div>
+
